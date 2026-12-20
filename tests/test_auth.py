@@ -82,9 +82,9 @@ def test_create_token_bad_credentials(
     payload = payload_builder(settings)
     response = auth_client.create_token_raw(json_body=payload)
 
-    assert response.status_code == 200, (
-        f"Case '{case_name}' failed: {response.text}"
-    )
+    assert (
+        response.status_code == 200
+    ), f"Case '{case_name}' failed: {response.text}"
     parsed = AuthErrorResponse.model_validate(response.json())
     assert parsed.reason == "Bad credentials"
 

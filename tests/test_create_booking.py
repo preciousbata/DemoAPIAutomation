@@ -175,9 +175,9 @@ def test_create_booking_boundary_values_valid_schema(
 
     response = booking_client.create_booking(payload)
 
-    assert response.status_code == 200, (
-        f"Boundary case '{case_name}' failed: {response.text}"
-    )
+    assert (
+        response.status_code == 200
+    ), f"Boundary case '{case_name}' failed: {response.text}"
     assert response.headers.get("Content-Type", "").startswith(
         "application/json"
     )
@@ -185,9 +185,7 @@ def test_create_booking_boundary_values_valid_schema(
     booking_factory.track(parsed.bookingid)
 
     extra_keys = set(overrides.get("extra_fields", {}))
-    expected_clean = {
-        k: v for k, v in payload.items() if k not in extra_keys
-    }
+    expected_clean = {k: v for k, v in payload.items() if k not in extra_keys}
 
     assert parsed.booking == Booking.model_validate(expected_clean)
 

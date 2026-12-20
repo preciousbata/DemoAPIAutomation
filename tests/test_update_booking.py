@@ -190,9 +190,9 @@ def test_update_booking_negative_auth_returns_403_and_preserves_data(
         **auth_kwargs,
     )
 
-    assert response.status_code == 403, (
-        f"Auth case '{case_name}' expected 403, got {response.status_code}"
-    )
+    assert (
+        response.status_code == 403
+    ), f"Auth case '{case_name}' expected 403, got {response.status_code}"
     assert response.headers.get("Content-Type", "").startswith("text/plain")
 
     get_response = booking_client.get_booking(created.booking_id)
@@ -200,10 +200,9 @@ def test_update_booking_negative_auth_returns_403_and_preserves_data(
     assert get_response.headers.get("Content-Type", "").startswith(
         "application/json"
     )
-    assert (
-        Booking.model_validate(get_response.json())
-        == Booking.model_validate(created.payload)
-    )
+    assert Booking.model_validate(
+        get_response.json()
+    ) == Booking.model_validate(created.payload)
 
 
 @pytest.mark.regression
@@ -322,10 +321,9 @@ def test_update_booking_missing_fields_returns_400_and_preserves_data(
     assert get_response.headers.get("Content-Type", "").startswith(
         "application/json"
     )
-    assert (
-        Booking.model_validate(get_response.json())
-        == Booking.model_validate(created.payload)
-    )
+    assert Booking.model_validate(
+        get_response.json()
+    ) == Booking.model_validate(created.payload)
 
 
 @pytest.mark.regression
@@ -351,10 +349,9 @@ def test_update_booking_malformed_json_returns_400_and_preserves_data(
     assert get_response.headers.get("Content-Type", "").startswith(
         "application/json"
     )
-    assert (
-        Booking.model_validate(get_response.json())
-        == Booking.model_validate(created.payload)
-    )
+    assert Booking.model_validate(
+        get_response.json()
+    ) == Booking.model_validate(created.payload)
 
 
 @pytest.mark.regression
