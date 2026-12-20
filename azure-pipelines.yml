@@ -1,0 +1,45 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+resources:
+  containers:
+    - container: restful_booker
+      image: mwinteringham/restful-booker:latest
+      ports:
+        - 3001:3001
+
+services:
+  restful_booker: restful_booker
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+    displayName: "Set up Python 3.12"
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
+    displayName: "Install dependencies"
+
+  - script: |
+      mkdir -p reports
+      pytest --base-url=http://localhost:3001 -n auto --junitxml=reports/junit.xml -v
+    displayName: "Run Restful-Booker API test suite in parallel"
+    env:
+      BOOKER_USERNAME: admin
+      BOOKER_PASSWORD: password123
+      REQUEST_TIMEOUT: "10.0"
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: reports/junit.xml
+      testRunTitle: "Restful-Booker API Automation"
+    displayName: "Publish JUnit test results"
