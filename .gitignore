@@ -1,0 +1,10 @@
+.env
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+reports/
+.agents/
+tests/test_ping.py
+tests/test_framework_units.py
